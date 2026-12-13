@@ -8,6 +8,7 @@ import exception.EntidadeNaoEncontradaException;
 import exception.RegraDeNegocioException;
 import model.Consulta;
 import model.Medico;
+import model.Opme;
 import model.Paciente;
 import model.Prontuario;
 import model.StatusConsulta;
@@ -74,5 +75,19 @@ public class AgendamentoService {
 
     public List<Prontuario> listaProntuarios() {
         return new ArrayList<>(prontuarios);
+    }
+
+    public Prontuario buscarProntuarioPorId(int id) {
+        for (Prontuario p : prontuarios) {
+            if(p.getId() == id) {
+                return p;
+            }
+        }
+        throw new EntidadeNaoEncontradaException("Prontuário não encontrado");
+    }
+
+    public void adicionarMaterialAoProntuario(int id, Opme material) {
+        Prontuario prontuario = buscarProntuarioPorId(id);
+        prontuario.adicionarMaterial(material);
     }
 }
