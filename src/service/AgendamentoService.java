@@ -33,6 +33,10 @@ public class AgendamentoService {
         return novaConsulta;
     }
 
+    public void exibirConsulta(Consulta consulta) {
+        System.out.println("Id - " +consulta.getId()+ " | Paciente: " + consulta.getPaciente().getNome() + " | Médico: " + consulta.getMedico().getNome() + " | Status: " + consulta.getStatus() + " | Horario: " + consulta.getDataHora());
+    }
+
     public Consulta buscarConsultaPorId(int id) {
         for (Consulta consulta : consultas) {
             if (consulta.getId() == id) {
@@ -43,12 +47,15 @@ public class AgendamentoService {
         throw new EntidadeNaoEncontradaException("Consulta não encontrada");
     }
 
+    
+
     public void cancelar(int idConsulta) {
         Consulta consulta = buscarConsultaPorId(idConsulta);
         if (consulta.getStatus() != StatusConsulta.AGENDADA) {
             throw new RegraDeNegocioException("Consulta não está agendada.");
         }
         consulta.setStatus(StatusConsulta.CANCELADA);
+        consultas.remove(consulta);
     }
 
     public Prontuario concluir(int idConsulta, String diagnostico, String prescricao) {
@@ -90,4 +97,18 @@ public class AgendamentoService {
         Prontuario prontuario = buscarProntuarioPorId(id);
         prontuario.adicionarMaterial(material);
     }
+
+    public void listarConsultasAgendadas(StatusConsulta status) {
+        if (consultas.isEmpty()) {
+            throw new EntidadeNaoEncontradaException("Nenhuma consulta agendada.");
+        } else {
+        
+        for (Consulta consulta : consultas) {
+            if (consulta.getStatus() == StatusConsulta.AGENDADA) {
+                exibirConsulta(consulta);
+            }
+        }
+    }
+}
+
 }

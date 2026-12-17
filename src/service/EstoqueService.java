@@ -11,11 +11,16 @@ public class EstoqueService {
     private List<Opme> opmes = new ArrayList<>();
     private int proximoIdOpme = 1;
 
-    public Opme cadastrar(String nome, int quantidade, double preco) {
+    public void cadastrar(String nome, int quantidade, double preco) {
+        for (Opme opme : opmes) {
+            if (opme.getNome().equalsIgnoreCase(nome)) {
+                throw new RegraDeNegocioException("Material já cadastrado");
+            }
+        }
         Opme opme = new Opme(proximoIdOpme, nome, quantidade, preco);
         opmes.add(opme);
         proximoIdOpme++;
-        return opme;
+       System.out.println("Opme cadastrado com sucesso");
     }
 
     public Opme buscarPorId(int id) {
